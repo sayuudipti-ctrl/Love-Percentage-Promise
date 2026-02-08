@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Life ❤️</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #fce4ec; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #880e4f; }
+        #meter-container { margin: 20px; font-size: 24px; font-weight: bold; color: #d81b60; }
+        .promise-card { display: none; margin-top: 20px; padding: 15px; border: 2px dashed #d81b60; border-radius: 10px; background: #fff1f1; animation: zoomIn 0.5s; }
+        button { background: #d81b60; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 16px; }
+        @keyframes zoomIn { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Aplya Premacha Meter! ❤️</h1>
+    <p>Sayu + Husband</p>
+    <div id="meter-container">0%</div>
+    <button id="calcBtn" onclick="calculateLove()">Check Kar!</button>
+
+    <div id="promise" class="promise-card">
+        <h3>Maza Promise! 🤝</h3>
+        <p>Tu kitihi daat chavlays (teeth biting) tari mi tula kadhich sodun janar nahi! 😂❤️</p>
+        <p>Apan sobat asach mast jevan banvu (besan ladu ani paneer gravy!) ani firu! 🚗💨</p>
+    </div>
+</div>
+
+<script>
+    function calculateLove() {
+        let count = 0;
+        let btn = document.getElementById('calcBtn');
+        btn.style.display = 'none';
+        let interval = setInterval(() => {
+            if(count >= 100) {
+                clearInterval(interval);
+                document.getElementById('promise').style.display = 'block';
+            } else {
+                count++;
+                document.getElementById('meter-container').innerText = count + "%";
+            }
+        }, 30);
+    }
+</script>
+
+</body>
+</html>
+
